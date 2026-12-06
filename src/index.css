@@ -1,0 +1,106 @@
+@import 'tailwindcss';
+
+/* ---- Palette & fonts (change colors here to re-theme the whole site) ---- */
+@theme {
+  --color-cream: #f7f0e1;
+  --color-parchment: #efe4cc;
+  --color-paper: #fbf7ee;
+  --color-plum: #5c2340;
+  --color-plum-deep: #45172f;
+  --color-olive: #6b7a3a;
+  --color-olive-dark: #515d2a;
+  --color-sage: #c9d1ae;
+  --color-sage-light: #e3e7d1;
+  --color-mustard: #d4a72c;
+  --color-mustard-soft: #ecd38a;
+  --color-ink: #3e2c1f;
+  --color-ink-soft: #6a5443;
+
+  --font-script: 'Great Vibes', 'Brush Script MT', cursive;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Lora', Georgia, 'Times New Roman', serif;
+
+  --animate-sway: sway 9s ease-in-out infinite;
+  --animate-sway-slow: sway 13s ease-in-out infinite;
+  @keyframes sway {
+    0%, 100% { transform: rotate(var(--r, 0deg)) translateY(0); }
+    50% { transform: rotate(calc(var(--r, 0deg) + 3deg)) translateY(-6px); }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  /* Soft paper grain (pure CSS, no image download) */
+  background-image:
+    radial-gradient(rgba(107, 122, 58, 0.045) 1px, transparent 1px),
+    radial-gradient(rgba(92, 35, 64, 0.03) 1px, transparent 1px);
+  background-size: 22px 22px, 31px 31px;
+  background-position: 0 0, 11px 7px;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-mustard-soft);
+  color: var(--color-plum-deep);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-mustard);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Mustard brush-stroke underline for headings */
+.mustard-underline {
+  background-image: linear-gradient(transparent 62%, rgba(212, 167, 44, 0.45) 62%, rgba(212, 167, 44, 0.45) 88%, transparent 88%);
+  background-repeat: no-repeat;
+  padding: 0 0.15em;
+}
+
+/* Lined-paper surface used for essays & reflection */
+.paper {
+  background-color: var(--color-paper);
+  background-image: linear-gradient(to bottom, transparent 0, transparent calc(2.1rem - 1px), rgba(107, 122, 58, 0.09) calc(2.1rem - 1px), rgba(107, 122, 58, 0.09) 2.1rem);
+  background-size: 100% 2.1rem;
+}
+
+/* Essay reading typography */
+.prose-essay p {
+  margin: 0 0 1.15em;
+  text-indent: 2em;
+}
+.prose-essay p:first-of-type {
+  text-indent: 0;
+}
+.prose-essay h2 {
+  font-family: var(--font-display);
+  color: var(--color-plum);
+  font-weight: 600;
+  font-size: 1.5rem;
+  margin: 1.6em 0 0.6em;
+}
+.prose-essay h1 {
+  font-family: var(--font-display);
+  color: var(--color-plum);
+  font-weight: 600;
+  font-size: 1.9rem;
+  text-align: center;
+  margin: 0 0 1em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
