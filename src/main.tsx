@@ -18,7 +18,8 @@ import './index.css';
 import Layout from './components/Layout';
 import Home from './pages/Home';
 import Revisions from './pages/Revisions';
-import EssayPage from './pages/EssayPage';
+import Goals from './pages/Goals';
+import EssayPage, { StudioWritingPage } from './pages/EssayPage';
 import Reflections from './pages/Reflections';
 import NotFound from './pages/NotFound';
 
@@ -27,6 +28,8 @@ const router = createBrowserRouter([
     element: <Layout />, // nav + footer + music player — shared by every page
     children: [
       { path: '/', element: <Home /> },
+      { path: '/goals', element: <Goals /> },
+      { path: '/goals/:slug', element: <StudioWritingPage /> },
       { path: '/revisions', element: <Revisions /> },
       { path: '/revisions/:slug', element: <EssayPage /> },
       { path: '/reflections', element: <Reflections /> },

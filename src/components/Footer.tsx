@@ -14,6 +14,7 @@ export default function Footer() {
         {site.author && <p className="mt-1 text-sm text-ink-soft">{site.author}</p>}
         <nav aria-label="Footer" className="mt-5 flex justify-center gap-6 text-sm text-ink-soft">
           <Link to="/" className="hover:text-plum hover:underline">Home</Link>
+          <Link to="/goals" className="hover:text-plum hover:underline">Goals</Link>
           <Link to="/revisions" className="hover:text-plum hover:underline">Revisions</Link>
           <Link to="/reflections" className="hover:text-plum hover:underline">Reflections</Link>
         </nav>

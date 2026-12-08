@@ -31,7 +31,7 @@ npm run preview    # previews that production build locally
 | What | Where | How |
 |---|---|---|
 | Site name, welcome text, footer term | `src/content/site.ts` | Edit the text inside the quotes. Lines marked ✏️ are meant for you. |
-| **Sentences about each essay** (Revisions page) | `site.ts` → `essays` → `about` | Replace the `[Add a few sentences…]` text. Each item in the list is one paragraph. |
+| **Goals page** (Studio Writing files) | `site.ts` → `goals` and `studioWritings` | Edit the page subtitle and each file's `description`. PDFs are `public/pdfs/studio-writing-week-N.pdf` with a `.webp` preview. |
 | **Word-count chart** (Reflections page) | `site.ts` → `reflections.wordCounts` | Change the numbers or months. The bars, percentages and "2.2×" headline update automatically. |
 | **Photos** | `public/images/` + `site.ts` | Home photo: `home.heroImage`. Revisions banner: `revisions.headerImage`. Reflections banner: `reflections.headerImage` (empty for now). Put the photo in `public/images/` and set the path, e.g. `'/images/my-photo.jpg'`. Keep photos under ~300 KB; resize big phone photos first (e.g. with squoosh.app). |
 | **YouTube music** | `site.ts` → `music` | Already set to `https://youtu.be/MadEqVeRFuM`. To change it, paste another link. Leave `songTitle: ''` to show the video's own title, or type your own. |

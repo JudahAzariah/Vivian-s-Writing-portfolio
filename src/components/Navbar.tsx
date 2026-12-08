@@ -6,6 +6,7 @@ import { site } from '../content/site';
 
 const links = [
   { to: '/', label: 'Home', end: true },
+  { to: '/goals', label: 'Goals', end: false },
   { to: '/revisions', label: 'Revisions', end: false },
   { to: '/reflections', label: 'Reflections', end: false },
 ];

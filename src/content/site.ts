@@ -88,10 +88,7 @@ export type Essay = {
   slug: string; // used in the web address: /revisions/<slug>  (don't change)
   title: string;
   description: string; // short line under the title on the Revisions page
-  intro: string; // short introduction at the top of the essay page
-  // ✏️ A few sentences about this essay, shown under its drafts on the
-  //    Revisions page. Each item in the list is one paragraph.
-  about: string[];
+  intro: string; // ✏️ optional short introduction at the top of the essay page ('' to hide)
   accent: 'olive' | 'mustard' | 'plum'; // decorative color (don't need to change)
   versions: DraftVersion[];
 };
@@ -111,8 +108,7 @@ export const essays: Essay[] = [
     slug: 'evaluation-essay',
     title: 'Evaluation Essay',
     description: '',
-    intro: '[Edit me] A brief introduction to the Evaluation Essay: what I evaluated, why I chose it, and how it changed from draft to final.',
-    about: ['[Add a few sentences about your Evaluation Essay here.]'],
+    intro: '',
     accent: 'olive',
     versions: [draft('evaluation-essay', 'Evaluation Essay', 'draft', 4, 104), draft('evaluation-essay', 'Evaluation Essay', 'final', 4, 105)],
   },
@@ -120,8 +116,7 @@ export const essays: Essay[] = [
     slug: 'argument-essay',
     title: 'Argument Essay',
     description: '',
-    intro: '[Edit me] A brief introduction to the Argument Essay: the question I took on, my position, and how my reasoning sharpened through revision.',
-    about: ['[Add a few sentences about your Argument Essay here.]'],
+    intro: '',
     accent: 'mustard',
     versions: [draft('argument-essay', 'Argument Essay', 'draft', 4, 41), draft('argument-essay', 'Argument Essay', 'final', 5, 118)],
   },
@@ -129,8 +124,7 @@ export const essays: Essay[] = [
     slug: 'literary-analysis',
     title: 'Literary Analysis',
     description: '',
-    intro: '[Edit me] A brief introduction to the Literary Analysis: the work I read closely, the theme I explored, and how my interpretation deepened.',
-    about: ['[Add a few sentences about your Literary Analysis here.]'],
+    intro: '',
     accent: 'plum',
     versions: [
       draft('literary-analysis', 'Literary Analysis Essay', 'draft', 5, 268),
@@ -140,7 +134,62 @@ export const essays: Essay[] = [
 ];
 
 /* ---------------------------------------------------------------------------
- *  5. REFLECTIONS PAGE
+ *  5. GOALS PAGE — Studio Writing files from the semester
+ * ------------------------------------------------------------------------- */
+export const goals = {
+  title: 'Goals',
+  subtitle: 'My Studio Writing from the semester: plans, process, and goals for each essay.',
+};
+
+/* Each Studio Writing is one PDF in public/pdfs/ plus a small preview image.
+   Uses the same shape as an essay above, with one file in `versions`. */
+const studio = (week: number, pages: number, sizeKB: number): DraftVersion => ({
+  label: `Week ${week}`,
+  name: `Week ${week}`,
+  pdf: `/pdfs/studio-writing-week-${week}.pdf`,
+  preview: `/pdfs/studio-writing-week-${week}.webp`,
+  fileName: `Week ${week} - Studio Writing.pdf`,
+  pages,
+  sizeKB,
+});
+
+export const studioWritings: Essay[] = [
+  {
+    slug: 'week-3',
+    title: 'Week 3',
+    description: 'September 25, 2026 · Opening ideas for the Evaluation Essay: “What makes an artist?”',
+    intro: '',
+    accent: 'olive',
+    versions: [studio(3, 1, 34)],
+  },
+  {
+    slug: 'week-5',
+    title: 'Week 5',
+    description: 'October 9, 2026 · Plans for this writing portfolio and my essay process.',
+    intro: '',
+    accent: 'mustard',
+    versions: [studio(5, 2, 72)],
+  },
+  {
+    slug: 'week-9',
+    title: 'Week 9',
+    description: 'November 6, 2026 · How I drafted and revised the Argument Essay.',
+    intro: '',
+    accent: 'plum',
+    versions: [studio(9, 2, 50)],
+  },
+  {
+    slug: 'week-13',
+    title: 'Week 13',
+    description: 'December 4, 2026 · How I drafted and revised the Literary Analysis Essay.',
+    intro: '',
+    accent: 'olive',
+    versions: [studio(13, 2, 52)],
+  },
+];
+
+/* ---------------------------------------------------------------------------
+ *  6. REFLECTIONS PAGE
  * ------------------------------------------------------------------------- */
 export const reflections = {
   title: 'Reflections',

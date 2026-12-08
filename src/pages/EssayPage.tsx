@@ -1,7 +1,7 @@
 import { useRef, useSyncExternalStore, type KeyboardEvent } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { essays, type DraftVersion } from '../content/site';
+import { essays, studioWritings, type DraftVersion, type Essay } from '../content/site';
 import { accentStyles } from '../components/EssayDecor';
 import Divider from '../components/Divider';
 import NotFound from './NotFound';
@@ -39,15 +39,32 @@ function PdfViewer({ version, essayTitle }: { version: DraftVersion; essayTitle:
   );
 }
 
+type Collection = {
+  items: Essay[];
+  basePath: string; // e.g. /revisions
+  section: string; // e.g. Revisions
+  nextLabel: string; // e.g. Next essay
+};
+
+const plural = (n: number) => `${n} ${n === 1 ? 'page' : 'pages'}`;
+
 export default function EssayPage() {
+  return <DocumentPage items={essays} basePath="/revisions" section="Revisions" nextLabel="Next essay" />;
+}
+
+export function StudioWritingPage() {
+  return <DocumentPage items={studioWritings} basePath="/goals" section="Goals" nextLabel="Next Studio Writing" />;
+}
+
+function DocumentPage({ items, basePath, section, nextLabel }: Collection) {
   const { slug } = useParams();
   const [params, setParams] = useSearchParams();
   const tabsRef = useRef<(HTMLButtonElement | null)[]>([]);
 
-  const index = essays.findIndex((e) => e.slug === slug);
+  const index = items.findIndex((e) => e.slug === slug);
   if (index === -1) return <NotFound />;
-  const essay = essays[index];
-  const next = essays[(index + 1) % essays.length];
+  const essay = items[index];
+  const next = items[(index + 1) % items.length];
   const a = accentStyles[essay.accent];
   const count = essay.versions.length;
 
@@ -72,21 +89,22 @@ export default function EssayPage() {
   return (
     <article className="mx-auto max-w-5xl px-5 pt-8 sm:px-8">
       <Link
-        to="/revisions"
+        to={basePath}
         className="inline-flex items-center gap-2 rounded-full border border-olive/30 bg-paper px-4 py-2 font-display text-base font-semibold text-olive-dark transition hover:border-olive hover:bg-sage-light"
       >
-        <span aria-hidden="true">←</span> Back to Revisions
+        <span aria-hidden="true">←</span> Back to {section}
       </Link>
 
       {/* Header */}
       <header className="mt-8 text-center">
-        <p className="font-display text-sm font-semibold tracking-[0.3em] text-olive-dark uppercase">Revisions · No. 0{index + 1}</p>
+        <p className="font-display text-sm font-semibold tracking-[0.3em] text-olive-dark uppercase">{section} · No. 0{index + 1}</p>
         <h1 className="mt-2 font-script text-6xl leading-tight text-plum sm:text-7xl">{essay.title}</h1>
-        <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-ink-soft">{essay.intro}</p>
+        {essay.intro && <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-ink-soft">{essay.intro}</p>}
         <Divider className="mt-6" />
       </header>
 
-      {/* Tabs */}
+      {/* Tabs (only when there is more than one file) */}
+      {count > 1 && (
       <div
         role="tablist"
         aria-label="Draft versions"
@@ -118,15 +136,16 @@ export default function EssayPage() {
                 />
               )}
               <span className="relative block font-display text-lg font-semibold sm:text-xl">{v.name}</span>
-              <span className="relative block text-xs text-ink-soft">{v.pages} pages</span>
+              <span className="relative block text-xs text-ink-soft">{plural(v.pages)}</span>
               {selected && <span className={`relative mx-auto mt-1 block h-1 w-8 rounded-full ${a.dot}`} aria-hidden="true" />}
             </button>
           );
         })}
       </div>
+      )}
 
       {/* Draft content */}
-      <div className="mt-6 rounded-3xl border border-olive/30 bg-paper p-3 shadow-[0_14px_40px_-22px_rgba(62,44,31,0.45)] sm:p-5">
+      <div className="mt-8 rounded-3xl border border-olive/30 bg-paper p-3 shadow-[0_14px_40px_-22px_rgba(62,44,31,0.45)] sm:p-5">
         <AnimatePresence mode="wait" initial={false}>
           <motion.section
             key={active}
@@ -142,7 +161,7 @@ export default function EssayPage() {
               <div className="min-w-0">
                 <h2 className="font-display text-2xl font-semibold text-plum">{version.name}</h2>
                 <p className="truncate text-sm text-ink-soft">
-                  {version.fileName} · {version.pages} pages · {version.sizeKB} KB
+                  {version.fileName} · {plural(version.pages)} · {version.sizeKB} KB
                 </p>
               </div>
               <div className="flex gap-2">
@@ -171,11 +190,11 @@ export default function EssayPage() {
       {/* Next essay */}
       <div className="mt-14 flex flex-col items-center gap-4 rounded-3xl border border-olive/25 bg-sage-light/50 p-8 text-center sm:flex-row sm:justify-between sm:text-left">
         <div>
-          <p className="font-display text-sm tracking-[0.25em] text-olive-dark uppercase">Next essay</p>
+          <p className="font-display text-sm tracking-[0.25em] text-olive-dark uppercase">{nextLabel}</p>
           <p className="font-display text-2xl font-semibold text-plum">{next.title}</p>
         </div>
         <Link
-          to={`/revisions/${next.slug}`}
+          to={`${basePath}/${next.slug}`}
           className="inline-flex items-center gap-2 rounded-full bg-plum px-6 py-3 font-display text-lg font-semibold text-cream shadow-md transition hover:-translate-y-0.5 hover:bg-plum-deep"
         >
           Continue reading

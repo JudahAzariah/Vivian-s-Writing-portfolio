@@ -10,7 +10,7 @@ export default function PdfCard({ version, to, chipClass = '' }: { version: Draf
   return (
     <Link
       to={to}
-      aria-label={`Read ${version.fileName}, ${version.pages} pages`}
+      aria-label={`Read ${version.fileName}, ${version.pages} ${version.pages === 1 ? 'page' : 'pages'}`}
       className="group block overflow-hidden rounded-2xl border border-olive/25 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg focus-visible:-translate-y-1"
     >
       {/* First-page preview */}
@@ -37,7 +37,7 @@ export default function PdfCard({ version, to, chipClass = '' }: { version: Draf
         <span className="min-w-0 flex-1">
           <span className="block truncate font-medium text-ink">{version.fileName}</span>
           <span className="block text-xs text-ink-soft">
-            {version.pages} pages · PDF · {version.sizeKB} KB
+            {version.pages} {version.pages === 1 ? 'page' : 'pages'} · PDF · {version.sizeKB} KB
           </span>
         </span>
       </div>
