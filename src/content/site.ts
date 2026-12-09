@@ -203,6 +203,9 @@ export const reflections = {
   imageCitation: 'Photo by Vivian Martins, 2025.',
   // Your essay text comes from src/content/reflection.md
   content: reflectionText,
+  // The reflection as a PDF (for the Open / Download buttons). '' to hide them.
+  pdf: '/pdfs/final-reflection.pdf',
+  pdfFileName: 'Final Reflection - Vivian Martins.pdf',
 
   // 📊 Word-count chart (in chronological order).
   //    Counts = title + body text; Works Cited, Resources Acknowledgment
