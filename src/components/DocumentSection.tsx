@@ -10,7 +10,7 @@ import { accentStyles } from './EssayDecor';
 
 type Props = {
   item: Essay;
-  index: number;
+  index?: number; // shows "No. 01" etc. when given
   basePath: string; // e.g. /revisions
   filesLabel: string; // e.g. Drafts
   openLabel: string; // e.g. Open essay
@@ -33,7 +33,7 @@ export default function DocumentSection({ item, index, basePath, filesLabel, ope
       <div className="p-6 pt-9 sm:p-10 sm:pt-12">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="font-display text-sm font-semibold tracking-[0.3em] text-olive-dark uppercase">No. 0{index + 1}</p>
+            {index !== undefined && <p className="font-display text-sm font-semibold tracking-[0.3em] text-olive-dark uppercase">No. 0{index + 1}</p>}
             <h2 id={`doc-${item.slug}`} className="mt-1 font-display text-4xl leading-tight font-bold text-plum">
               {item.title}
             </h2>

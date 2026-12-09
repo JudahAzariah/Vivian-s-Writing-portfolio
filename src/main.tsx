@@ -19,7 +19,7 @@ import Layout from './components/Layout';
 import Home from './pages/Home';
 import Revisions from './pages/Revisions';
 import Goals from './pages/Goals';
-import EssayPage, { StudioWritingPage } from './pages/EssayPage';
+import EssayPage, { ReflectionPage, StudioWritingPage } from './pages/EssayPage';
 import Reflections from './pages/Reflections';
 import NotFound from './pages/NotFound';
 
@@ -33,6 +33,7 @@ const router = createBrowserRouter([
       { path: '/revisions', element: <Revisions /> },
       { path: '/revisions/:slug', element: <EssayPage /> },
       { path: '/reflections', element: <Reflections /> },
+      { path: '/reflections/:slug', element: <ReflectionPage /> },
       { path: '*', element: <NotFound /> },
     ],
   },

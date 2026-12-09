@@ -1,7 +1,7 @@
 import { useRef, useSyncExternalStore, type KeyboardEvent } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { essays, studioWritings, type DraftVersion, type Essay } from '../content/site';
+import { essays, finalReflection, studioWritings, type DraftVersion, type Essay } from '../content/site';
 import { accentStyles } from '../components/EssayDecor';
 import Divider from '../components/Divider';
 import NotFound from './NotFound';
@@ -56,6 +56,10 @@ export function StudioWritingPage() {
   return <DocumentPage items={studioWritings} basePath="/goals" section="Goals" nextLabel="Next Studio Writing" />;
 }
 
+export function ReflectionPage() {
+  return <DocumentPage items={[finalReflection]} basePath="/reflections" section="Reflections" nextLabel="" />;
+}
+
 function DocumentPage({ items, basePath, section, nextLabel }: Collection) {
   const { slug } = useParams();
   const [params, setParams] = useSearchParams();
@@ -97,7 +101,7 @@ function DocumentPage({ items, basePath, section, nextLabel }: Collection) {
 
       {/* Header */}
       <header className="mt-8 text-center">
-        <p className="font-display text-sm font-semibold tracking-[0.3em] text-olive-dark uppercase">{section} · No. 0{index + 1}</p>
+        <p className="font-display text-sm font-semibold tracking-[0.3em] text-olive-dark uppercase">{section}{items.length > 1 && ` · No. 0${index + 1}`}</p>
         <h1 className="mt-2 font-script text-6xl leading-tight text-plum sm:text-7xl">{essay.title}</h1>
         {essay.intro && <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-ink-soft">{essay.intro}</p>}
         <Divider className="mt-6" />
@@ -187,7 +191,8 @@ function DocumentPage({ items, basePath, section, nextLabel }: Collection) {
         </AnimatePresence>
       </div>
 
-      {/* Next essay */}
+      {/* Next item */}
+      {items.length > 1 && (
       <div className="mt-14 flex flex-col items-center gap-4 rounded-3xl border border-olive/25 bg-sage-light/50 p-8 text-center sm:flex-row sm:justify-between sm:text-left">
         <div>
           <p className="font-display text-sm tracking-[0.25em] text-olive-dark uppercase">{nextLabel}</p>
@@ -200,6 +205,7 @@ function DocumentPage({ items, basePath, section, nextLabel }: Collection) {
           Continue reading
         </Link>
       </div>
+      )}
     </article>
   );
 }

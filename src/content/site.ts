@@ -7,12 +7,8 @@
  *    public/images/  ← photos (.webp, .jpg or .png)
  *    public/pdfs/    ← essay PDFs + their small preview images (.webp)
  *
- *  Your reflection essay text lives in  src/content/reflection.md
- *
  *  Only edit the text inside quotes '…' below.
  * ========================================================================== */
-
-import reflectionText from './reflection.md?raw';
 
 /* ---------------------------------------------------------------------------
  *  1. GENERAL
@@ -201,11 +197,6 @@ export const reflections = {
   imageAlt: 'A Brazilian flag flying over a beach full of colorful umbrellas, with a green mountain behind', // ✏️ describe the photo for screen readers
   // ✏️ Image citation shown under the photo
   imageCitation: 'Photo by Vivian Martins, 2025.',
-  // Your essay text comes from src/content/reflection.md
-  content: reflectionText,
-  // The reflection as a PDF (for the Open / Download buttons). '' to hide them.
-  pdf: '/pdfs/final-reflection.pdf',
-  pdfFileName: 'Final Reflection - Vivian Martins.pdf',
 
   // 📊 Word-count chart (in chronological order).
   //    Counts = title + body text; Works Cited, Resources Acknowledgment
@@ -217,5 +208,26 @@ export const reflections = {
     { essay: 'Evaluation Essay', month: 'October', words: 837 },
     { essay: 'Argument Essay', month: 'November', words: 1296 },
     { essay: 'Literary Analysis Essay', month: 'December', words: 1846 },
+  ],
+};
+
+/* The Final Reflection, shown on the Reflections page as a PDF card (same
+   style as the essays). PDF + preview live in public/pdfs/. */
+export const finalReflection: Essay = {
+  slug: 'final-reflection',
+  title: 'Final Reflection',
+  description: 'My Journey as a Writer',
+  intro: '',
+  accent: 'plum',
+  versions: [
+    {
+      label: 'Final',
+      name: 'Final Reflection',
+      pdf: '/pdfs/final-reflection.pdf',
+      preview: '/pdfs/final-reflection.webp',
+      fileName: 'Final Reflection - Vivian Martins.pdf',
+      pages: 4,
+      sizeKB: 104,
+    },
   ],
 };

@@ -37,13 +37,7 @@ npm run preview    # previews that production build locally
 | **YouTube music** | `site.ts` → `music` | Already set to `https://youtu.be/MadEqVeRFuM`. To change it, paste another link. Leave `songTitle: ''` to show the video's own title, or type your own. |
 | **Essay PDFs** | `public/pdfs/` | Each essay has a `-draft.pdf` and a `-final.pdf`, plus a small `.webp` preview of page 1. To replace a PDF, save the new one with **the same file name**. If the first page changed, also replace the `.webp` preview. Any screenshot of the top of page 1, about 600 px wide, works. |
 | Essay descriptions & intros | `site.ts` → `essays` | Edit `description` (Revisions page) and `intro` (top of the essay page). If a PDF's page count changes, update the number in its `draft(…)` line. |
-| **Reflection Essay** | `src/content/reflection.md` | See below. |
-
-### Pasting your reflection
-
-1. Open `src/content/reflection.md`.
-2. Delete the placeholder line and paste your essay. **Each line of text becomes a paragraph.**
-3. Optional formatting: `# Title` makes a centered title, `## Section` makes a heading, `> quote` makes a quotation.
+| **Final Reflection PDF** | `public/pdfs/final-reflection.pdf` + `site.ts` → `finalReflection` | To replace it, save the new PDF with the same name (and update the `.webp` preview if page 1 changed). |
 
 ### How the PDFs stay fast
 
@@ -103,11 +97,9 @@ Edit your files, then upload or push the changes to GitHub. **Vercel redeploys a
 src/
   content/            ← ✏️ EVERYTHING YOU EDIT
     site.ts           text, photo path, YouTube link, essay titles
-    essays/…/v1-3.md  essay drafts
-    reflection.md     reflection essay
   components/         Navbar, Footer, Layout, EssayBody, WordCountChart…
   music/              YouTube loader, global MusicProvider, floating MusicPlayer
-  pages/              Home, Revisions, EssayPage, Reflections, NotFound
+  pages/              Home, Goals, Revisions, EssayPage (PDF viewer), Reflections, NotFound
   index.css           color palette, paper textures, typography
 public/
   images/             ← put your Brazil photo here
